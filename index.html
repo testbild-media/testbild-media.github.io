@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111315">
+  <meta name="description" content="Öffentliche Repositories, Projekte und GitHub Pages von testbild.media.">
+  <title>testbild.media — Projekte</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg:#111315;--surface:#191c20;--surface-hover:#1d2126;--line:#32373e;
+      --text:#f1f3f5;--muted:#a9b0ba;--orange:#ff8b38;--accent-bg:#2e2119;
+      font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--text);line-height:1.55;-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}
+    button,input,select{font:inherit}
+    a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+    .wrap{width:min(1160px,calc(100% - 48px));margin:auto}
+    header{border-bottom:1px solid var(--line);background:#15171a}
+    .header-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:70px}
+    .brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.7px;white-space:nowrap}
+    .brand-mark{display:grid;grid-template-columns:repeat(3,5px);gap:3px;height:20px;align-items:stretch}
+    .brand-mark span{background:var(--orange);border-radius:1px}
+    .brand-mark span:nth-child(2){opacity:.65}.brand-mark span:nth-child(3){opacity:.35}
+    .brand .dot{color:var(--orange)}
+    .profile{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
+    .profile:hover,a.link:hover{color:var(--orange)}
+    .icon{height:17px;width:17px;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center}
+    .icon svg{width:100%;height:100%;stroke:currentColor;fill:none;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+    .hero{padding:53px 0 34px;border-bottom:1px solid var(--line);display:flex;align-items:flex-end;justify-content:space-between;gap:36px}
+    h1{font-size:clamp(34px,5vw,56px);line-height:1.09;letter-spacing:-2px;margin:0 0 12px;font-weight:750}
+    .hero p{margin:0;color:var(--muted);max-width:620px;font-size:16px}
+    .stats{display:flex;gap:30px;flex-shrink:0}
+    .stat strong{display:block;font-size:29px;font-weight:700;line-height:1;color:var(--orange);font-variant-numeric:tabular-nums}
+    .stat span{color:var(--muted);font-size:12px;white-space:nowrap}
+    section{margin-top:34px}
+    .section-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px}
+    h2{margin:0;letter-spacing:-.5px;font-size:20px;font-weight:700}
+    .count{font-variant-numeric:tabular-nums;font-size:13px;font-weight:500;color:var(--muted);margin-left:7px}
+    .pages-grid,.repo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+    .page-card{display:flex;align-items:center;gap:14px;min-width:0;padding:16px;border:1px solid #55402e;background:linear-gradient(105deg,#231d19,#191c20 70%);border-radius:9px;transition:border-color .15s,background .15s}
+    .page-card:hover{border-color:var(--orange);background:var(--accent-bg)}
+    .page-icon{display:grid;place-items:center;width:39px;height:39px;background:#39261a;border:1px solid #654125;border-radius:8px;color:var(--orange);flex-shrink:0}
+    .page-icon .icon{width:21px;height:21px}
+    .page-info{flex:1;min-width:0}
+    .page-info strong{display:block;overflow-wrap:anywhere;font-size:15px}
+    .page-info small{color:var(--muted);display:block;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;font-size:12px}
+    .page-card>.icon{color:var(--orange)}
+    .empty{color:var(--muted);font-size:14px;padding:20px;border:1px dashed var(--line);border-radius:9px;grid-column:1/-1}
+    .toolbar{display:flex;gap:10px;margin-bottom:15px;align-items:center;flex-wrap:wrap}
+    .search{position:relative;flex:1;min-width:200px}
+    .search .icon{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+    input,select{height:42px;width:100%;background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:7px;outline:none}
+    input{padding:0 12px 0 40px}
+    input::placeholder{color:#969da7}
+    select{padding:0 28px 0 11px;cursor:pointer;width:auto}
+    .filter{display:flex;gap:4px;padding:3px;border:1px solid var(--line);border-radius:7px;background:#15171a}
+    .filter button{height:34px;padding:0 12px;border:0;border-radius:4px;cursor:pointer;color:var(--muted);background:transparent;font-size:13px;white-space:nowrap}
+    .filter button[aria-pressed=true]{color:var(--orange);background:var(--accent-bg);font-weight:650}
+    .filter button:hover{color:var(--text)}
+    .repo{display:flex;flex-direction:column;min-width:0;min-height:185px;padding:18px;border:1px solid var(--line);border-radius:9px;background:var(--surface);transition:border-color .15s,background .15s}
+    .repo:hover{background:var(--surface-hover);border-color:#5a626b}
+    .repo-title{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:9px}
+    .repo-title a{font-size:16px;font-weight:700;letter-spacing:-.2px;overflow-wrap:anywhere}
+    .repo-title a:hover{color:var(--orange)}
+    .repo-title .icon{color:var(--muted);margin-top:3px}
+    .tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:9px}
+    .tag{font-size:11px;color:var(--muted);padding:1px 6px;border:1px solid var(--line);border-radius:4px}
+    .tag.page{color:var(--orange);border-color:#63472e}
+    .desc{font-size:13px;color:var(--muted);margin:0 0 19px;overflow-wrap:anywhere}
+    .repo-meta{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:12px;color:var(--muted);margin-top:auto;padding-top:12px;border-top:1px solid var(--line)}
+    .repo-meta span,.repo-meta a{display:inline-flex;align-items:center;gap:5px}
+    .repo-meta .icon{width:14px;height:14px}
+    .repo-meta .page-link{color:var(--orange);margin-left:auto;font-weight:650}
+    .repo-meta .page-link:hover{text-decoration:underline}
+    .lang-dot{width:9px;height:9px;border-radius:50%;display:inline-block;background:var(--lang,#a9b0ba)}
+    .status{color:var(--muted);font-size:12px;display:flex;align-items:center;gap:8px}
+    .status i{width:7px;height:7px;border-radius:50%;background:#a9b0ba;flex-shrink:0}
+    .status.live i{background:#75c98a}
+    .status.warn i{background:var(--orange)}
+    footer{margin-top:44px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+    .footer-inner{padding:20px 0 24px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    .footer-inner a:hover{color:var(--orange)}
+    .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    @media(max-width:850px){.hero{align-items:flex-start;flex-direction:column;gap:25px}.pages-grid,.repo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:560px){.wrap{width:calc(100% - 30px)}.header-inner{min-height:60px}.brand{font-size:18px}.hero{padding:34px 0 26px}.hero p{font-size:14px}h1{letter-spacing:-1.3px}.pages-grid,.repo-grid{grid-template-columns:1fr}.toolbar{display:flex;flex-wrap:wrap}.search{flex:1 0 100%;min-width:0}.filter{width:max-content}.filter button{padding:0 8px}select{max-width:100%;font-size:13px}.repo{min-height:160px}.section-heading{align-items:baseline}.profile{font-size:13px}section{margin-top:27px}}
+    @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap header-inner">
+      <a class="brand" href="./" aria-label="testbild.media Startseite">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>testbild<span class="dot">.</span>media</span>
+      </a>
+      <a class="profile" href="https://github.com/testbild-media"><span class="icon" data-icon="github"></span> GitHub <span class="icon" data-icon="arrow"></span></a>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="hero">
+      <div>
+        <h1>Projekte &amp; Repositories</h1>
+        <p>Software, Tools und Open-Source-Projekte von testbild.media. Alle öffentlichen Repositories und gehosteten GitHub Pages im Überblick.</p>
+      </div>
+      <div class="stats" aria-label="Projektübersicht">
+        <div class="stat"><strong id="repo-total">–</strong><span>Repositories</span></div>
+        <div class="stat"><strong id="page-total">–</strong><span>GitHub Pages</span></div>
+      </div>
+    </div>
+    <section aria-labelledby="pages-heading">
+      <div class="section-heading"><h2 id="pages-heading">GitHub Pages <span class="count" id="pages-count"></span></h2></div>
+      <div class="pages-grid" id="pages-grid"></div>
+    </section>
+    <section aria-labelledby="repositories-heading">
+      <div class="section-heading"><h2 id="repositories-heading">Repositories <span class="count" id="results"></span></h2></div>
+      <div class="toolbar">
+        <label class="search"><span class="visually-hidden">Repositories durchsuchen</span><span class="icon" data-icon="search"></span><input id="search" type="search" placeholder="Repositories durchsuchen …" autocomplete="off"></label>
+        <div class="filter" role="group" aria-label="Repositories filtern">
+          <button type="button" data-filter="all" aria-pressed="true">Alle</button>
+          <button type="button" data-filter="pages" aria-pressed="false">Mit Pages</button>
+          <button type="button" data-filter="archived" aria-pressed="false">Archiviert</button>
+        </div>
+        <label><span class="visually-hidden">Sortierung</span><select id="sort"><option value="updated">Zuletzt aktualisiert</option><option value="name">Name (A–Z)</option><option value="stars">Stars</option></select></label>
+      </div>
+      <div class="repo-grid" id="repo-grid"></div>
+      <noscript><p>JavaScript wird für die Projektübersicht benötigt. <a href="https://github.com/testbild-media?tab=repositories">Alle Repositories auf GitHub ansehen.</a></p></noscript>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© <span id="year">2026</span> testbild.media</span>
+      <span class="status" id="status" role="status"><i></i><span>GitHub-Daten werden geladen …</span></span>
+      <a href="https://github.com/testbild-media/testbild-media.github.io">Quellcode dieser Seite ↗</a>
+    </div>
+  </footer>
+
+<script>
+"use strict";
+// Konfiguration: Eigene Domains oder abweichende URLs optional hier eintragen.
+const OWNER = "testbild-media";
+const PAGE_URL_OVERRIDES = {
+  // "Repository-Name": "https://example.com/"
+};
+const CACHE_KEY = "testbild-repositories-v1";
+const CACHE_TTL = 5 * 60 * 1000;
+const SNAPSHOT_DATE = "2026-12-25";
+const SNAPSHOT = [{"name":"OpenSignage","description":"Self-hosted digital signage for bars, restaurants and events: drink menus with live prices and sold-out status, time schedules and screens in sync on Raspberry Pi and x86 players. Local first, no cloud, 24 EU languages.","language":"Go","stargazers_count":1,"forks_count":1,"pushed_at":"2026-12-13T18:19:15Z","updated_at":"2026-12-22T19:47:23Z","has_pages":false,"archived":false,"fork":false,"topics":[]},{"name":"OwnDesk","description":null,"language":"Go","stargazers_count":1,"forks_count":0,"pushed_at":"2026-12-06T19:02:35Z","updated_at":"2026-12-14T16:46:56Z","has_pages":false,"archived":false,"fork":false,"topics":[]},{"name":"JobForge","description":null,"language":"Python","stargazers_count":0,"forks_count":0,"pushed_at":"2026-11-22T01:59:16Z","updated_at":"2026-11-22T00:53:05Z","has_pages":false,"archived":false,"fork":false,"topics":[]},{"name":"OpenCrewHub","description":null,"language":null,"stargazers_count":0,"forks_count":0,"pushed_at":"2026-11-16T19:08:59Z","updated_at":"2026-11-16T19:08:59Z","has_pages":false,"archived":false,"fork":false,"topics":[]},{"name":"openHeadscaleGUI","description":null,"language":"Go","stargazers_count":0,"forks_count":0,"pushed_at":"2026-12-18T22:02:21Z","updated_at":"2026-11-11T02:25:00Z","has_pages":false,"archived":false,"fork":false,"topics":[]},{"name":"Camera-Network-Monitor","description":null,"language":"Go","stargazers_count":0,"forks_count":0,"pushed_at":"2026-11-10T13:26:17Z","updated_at":"2026-11-10T13:26:21Z","has_pages":false,"archived":false,"fork":false,"topics":[]},{"name":"best-things-happen","description":null,"language":null,"stargazers_count":0,"forks_count":0,"pushed_at":"2026-11-10T02:08:45Z","updated_at":"2026-11-10T02:08:49Z","has_pages":false,"archived":false,"fork":false,"topics":[]},{"name":"OpenVideoServer","description":null,"language":"Rust","stargazers_count":0,"forks_count":0,"pushed_at":"2026-12-07T21:19:12Z","updated_at":"2026-11-09T22:15:28Z","has_pages":false,"archived":false,"fork":false,"topics":[]},{"name":"obs-avsync","description":null,"language":"C++","stargazers_count":0,"forks_count":0,"pushed_at":"2026-10-18T22:12:20Z","updated_at":"2026-10-18T22:12:21Z","has_pages":false,"archived":false,"fork":false,"topics":[]},{"name":"testbild-media.github.io","description":null,"language":"JavaScript","stargazers_count":0,"forks_count":0,"pushed_at":"2026-10-18T22:03:06Z","updated_at":"2026-10-18T22:03:10Z","has_pages":true,"archived":false,"fork":false,"topics":[]},{"name":"TheAdmin-Device-Manager","description":"TheAdmin desktop editor for device-assets libraries","language":"JavaScript","stargazers_count":1,"forks_count":0,"pushed_at":"2026-09-08T16:26:15Z","updated_at":"2026-10-02T18:08:56Z","has_pages":false,"archived":false,"fork":false,"topics":[]},{"name":"TheAdmin-Device-Library","description":"Device Library for TheAdmin","language":null,"stargazers_count":0,"forks_count":0,"pushed_at":"2026-09-14T16:58:49Z","updated_at":"2026-09-14T16:58:54Z","has_pages":false,"archived":false,"fork":false,"topics":[]},{"name":"STGTIME","description":"STGTIME is a DIY countdown timer for stages and conferences, also known as a speech timer. It's based on Node.js and an RGB HUB75 display, with a web GUI and API control, including support for Bitfocus Companion.","language":"JavaScript","stargazers_count":2,"forks_count":0,"pushed_at":"2026-09-04T22:02:01Z","updated_at":"2026-09-04T22:01:54Z","has_pages":false,"archived":false,"fork":false,"topics":["countdown","rpi","stage","timer"]},{"name":"opnsense-sophos-frontpanel","description":"A Plugin made for OPNsense to make the Display on Sophos SG330 Rev.1 working with real data.","language":"Python","stargazers_count":0,"forks_count":0,"pushed_at":"2026-08-28T02:54:07Z","updated_at":"2026-08-30T16:10:52Z","has_pages":false,"archived":false,"fork":false,"topics":[]},{"name":"Decklink-Multiviewer","description":"macOS DeckLink multiviewer with TSL 5.0 (UDP/TCP), REST and WebSocket tally support. Displays UMD/IMD labels and supports red, green and amber tally states (program/preview). Designed for broadcast workflows and low-latency monitoring.","language":"Swift","stargazers_count":1,"forks_count":0,"pushed_at":"2026-05-01T08:03:26Z","updated_at":"2026-05-05T08:11:47Z","has_pages":false,"archived":false,"fork":false,"topics":[]},{"name":"GPI2UDP","description":"Small C++ Program for Camera RCPs triggering Buttons in Companion for controlling Preview Screen thru Routers oder Mixers..","language":"C++","stargazers_count":0,"forks_count":0,"pushed_at":"2024-03-09T13:25:43Z","updated_at":"2024-03-09T13:14:47Z","has_pages":false,"archived":false,"fork":false,"topics":[]}];
+const icons = {
+  github:'<path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 6v-3.9a3.4 3.4 0 0 0-.9-2.6c3-.3 6.1-1.5 6.1-6.7a5.2 5.2 0 0 0-1.4-3.6 4.9 4.9 0 0 0-.1-3.6s-1.1-.3-3.7 1.4a12.7 12.7 0 0 0-6.7 0C5.7 1.3 4.6 1.6 4.6 1.6a4.9 4.9 0 0 0-.1 3.6A5.2 5.2 0 0 0 3 8.8c0 5.2 3.1 6.4 6.1 6.7a3.4 3.4 0 0 0-.9 2.6V22"/>',
+  arrow:'<path d="M7 17 17 7M7 7h10v10"/>',
+  globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/>',
+  search:'<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/>',
+  star:'<path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-2.9-5.6 2.9 1.1-6.2L3 9.6l6.2-.9z"/>',
+  fork:'<circle cx="6" cy="5" r="2"/><circle cx="18" cy="5" r="2"/><circle cx="12" cy="19" r="2"/><path d="M6 7v2a4 4 0 0 0 4 4h4a4 4 0 0 0 4-4V7M12 13v4"/>',
+  repo:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18M12 7h4M12 10h4"/>'
+};
+const colors = { JavaScript:"#f1e05a",TypeScript:"#3178c6",Python:"#3572a5",HTML:"#e34c26",CSS:"#563d7c","C++":"#f34b7d",C:"#a3a3a3","C#":"#178600",Shell:"#89e051",Swift:"#f05138",Go:"#00add8",Rust:"#dea584",PHP:"#777bb4",Java:"#b07219",Vue:"#41b883" };
+const el = id => document.getElementById(id);
+function icon(name){const node=document.createElement("span");node.className="icon";node.setAttribute("aria-hidden","true");node.innerHTML='<svg viewBox="0 0 24 24">'+icons[name]+'</svg>';return node;}
+document.querySelectorAll("[data-icon]").forEach(n=>n.replaceWith(icon(n.dataset.icon)));
+function create(tag, cls, content){const n=document.createElement(tag);if(cls)n.className=cls;if(content!==undefined)n.textContent=content;return n;}
+function link(url, label, cls){const n=create("a",cls,label);n.href=url;return n;}
+function normalize(r){
+  return {name:r.name,description:r.description||"",language:r.language||"",stars:r.stargazers_count??r.stars??0,forks:r.forks_count??r.forks??0,updated:r.pushed_at||r.updated_at||r.updated||"",has_pages:Boolean(r.has_pages),archived:Boolean(r.archived),fork:Boolean(r.fork),topics:Array.isArray(r.topics)?r.topics:[]};
+}
+function pagesURL(repo){
+  const override=PAGE_URL_OVERRIDES[repo.name];
+  if(override){try{const u=new URL(override);if(u.protocol==="https:"||u.protocol==="http:")return u.href;}catch{}}
+  if(!repo.has_pages)return null;
+  const root="https://"+OWNER+".github.io/";
+  return repo.name.toLowerCase()===OWNER.toLowerCase()+".github.io"?root:root+encodeURIComponent(repo.name)+"/";
+}
+function repoURL(repo){return "https://github.com/"+OWNER+"/"+encodeURIComponent(repo.name);}
+function draftPage(repo){
+  const url=pagesURL(repo);
+  const a=link(url,undefined,"page-card");
+  const mark=create("span","page-icon");mark.append(icon("globe"));
+  const info=create("span","page-info");
+  info.append(create("strong","",repo.name),create("small","",url.replace(/^https?:\/\//,"").replace(/\/$/,"")));
+  a.append(mark,info,icon("arrow"));return a;
+}
+function statIcon(name,num,label){const span=create("span");span.title=label;span.append(icon(name),create("span","",String(num)));span.setAttribute("aria-label",num+" "+label);return span;}
+function draftRepo(r){
+  const card=create("article","repo");
+  const title=create("div","repo-title");title.append(link(repoURL(r),r.name),icon("repo"));
+  card.append(title);
+  const tags=create("div","tags");
+  if(pagesURL(r))tags.append(create("span","tag page","GitHub Pages"));
+  if(r.archived)tags.append(create("span","tag","Archiviert"));
+  if(r.fork)tags.append(create("span","tag","Fork"));
+  if(tags.childElementCount)card.append(tags);
+  if(r.description)card.append(create("p","desc",r.description));
+  const meta=create("div","repo-meta");
+  if(r.language){const lang=create("span");const dot=create("i","lang-dot");dot.style.setProperty("--lang",colors[r.language]||"#a9b0ba");lang.append(dot,document.createTextNode(r.language));meta.append(lang);}
+  meta.append(statIcon("star",r.stars,"Stars"),statIcon("fork",r.forks,"Forks"));
+  if(pagesURL(r)){const pageLink=link(pagesURL(r),undefined,"page-link");pageLink.append(document.createTextNode("Website"),icon("arrow"));meta.append(pageLink);}
+  card.append(meta);return card;
+}
+function empty(text){return create("div","empty",text);}
+let repos=SNAPSHOT.map(normalize), filter="all";
+function render(){
+  const pages=repos.filter(pagesURL).sort((a,b)=>a.name.localeCompare(b.name,"de",{sensitivity:"base"}));
+  el("repo-total").textContent=String(repos.length);el("page-total").textContent=String(pages.length);
+  el("pages-count").textContent="("+pages.length+")";
+  el("pages-grid").replaceChildren(...(pages.length?pages.map(draftPage):[empty("Keine GitHub Pages aktiviert.")]));
+  const query=el("search").value.trim().toLowerCase();
+  const matches=repos.filter(r=>(filter==="all"||(filter==="pages"&&pagesURL(r))||(filter==="archived"&&r.archived))&&[r.name,r.description,r.language,...r.topics].join(" ").toLowerCase().includes(query));
+  const ordering=el("sort").value;
+  const nameSort=(a,b)=>a.name.localeCompare(b.name,"de",{sensitivity:"base"});
+  matches.sort(ordering==="name"?nameSort:ordering==="stars"?(a,b)=>b.stars-a.stars||nameSort(a,b):(a,b)=>b.updated.localeCompare(a.updated)||nameSort(a,b));
+  el("results").textContent="("+matches.length+" / "+repos.length+")";
+  el("repo-grid").replaceChildren(...(matches.length?matches.map(draftRepo):[empty("Keine passenden Repositories gefunden.")]));
+}
+function setStatus(type,message){const s=el("status");s.className="status "+type;s.lastElementChild.textContent=message;}
+function formattedDate(ms){return new Date(ms).toLocaleString("de-DE",{dateStyle:"short",timeStyle:"short"});}
+async function fetchAllRepos(){
+  let all=[];
+  for(let page=1;;page++){
+    const response=await fetch("https://api.github.com/users/"+OWNER+"/repos?type=owner&per_page=100&page="+page,{headers:{Accept:"application/vnd.github+json"},signal:AbortSignal.timeout(15000)});
+    if(!response.ok)throw new Error("GitHub API: "+response.status);
+    const batch=await response.json();
+    if(!Array.isArray(batch))throw new Error("Unerwartete API-Antwort");
+    all.push(...batch.filter(r=>!r.private).map(normalize));
+    if(batch.length<100)break;
+  }
+  return all;
+}
+async function initialize(){
+  let cached;
+  try {const value=JSON.parse(localStorage.getItem(CACHE_KEY));if(value&&Array.isArray(value.repos)&&Number.isFinite(value.time)){cached=value;repos=cached.repos.map(normalize);}}catch{}
+  render();
+  if(cached&&Date.now()-cached.time<CACHE_TTL){setStatus("live","GitHub-Daten: "+formattedDate(cached.time));return;}
+  try{
+    repos=await fetchAllRepos();render();
+    const time=Date.now();try{localStorage.setItem(CACHE_KEY,JSON.stringify({time,repos}));}catch{}
+    setStatus("live","GitHub-Daten: "+formattedDate(time));
+  }catch{
+    setStatus("warn",cached?"GitHub nicht erreichbar · Cache: "+formattedDate(cached.time):"GitHub nicht erreichbar · Stand: "+new Date(SNAPSHOT_DATE+"T12:00:00").toLocaleDateString("de-DE"));
+  }
+}
+el("search").addEventListener("input",render);
+el("sort").addEventListener("change",render);
+document.querySelectorAll("button[data-filter]").forEach(b=>b.addEventListener("click",()=>{filter=b.dataset.filter;document.querySelectorAll("button[data-filter]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));render();}));
+el("year").textContent=new Date().getFullYear();
+initialize();
+</script>
+</body>
+</html>
